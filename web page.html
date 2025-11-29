@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAD IT Services | Repair & Consultancy</title>
+    <meta name="description" content="Professional IT services, laptop repair, software installation, and tech consultancy for campus students and staff.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Material You Color System */
+        :root {
+            /* Light Mode - Material You Teal/Coral Theme */
+            --md-primary: #006A6A;
+            --md-on-primary: #FFFFFF;
+            --md-primary-container: #6FF7F6;
+            --md-on-primary-container: #002020;
+            --md-secondary: #4A6363;
+            --md-on-secondary: #FFFFFF;
+            --md-secondary-container: #CCE8E7;
+            --md-on-secondary-container: #051F1F;
+            --md-tertiary: #4B607C;
+            --md-on-tertiary: #FFFFFF;
+            --md-tertiary-container: #D3E4FF;
+            --md-on-tertiary-container: #041C35;
+            --md-error: #BA1A1A;
+            --md-on-error: #FFFFFF;
+            --md-background: #FAFDFC;
+            --md-on-background: #191C1C;
+            --md-surface: #FAFDFC;
+            --md-on-surface: #191C1C;
+            --md-surface-variant: #DAE5E4;
+            --md-on-surface-variant: #3F4948;
+            --md-outline: #6F7978;
+            --md-outline-variant: #BEC9C8;
+            --md-surface-container: #EEF1F0;
+            --md-surface-container-high: #E8EBEA;
+            --md-surface-container-highest: #E2E5E4;
+            --md-inverse-surface: #2D3131;
+            --md-inverse-on-surface: #EFF1F0;
+            
+            /* Accent Colors */
+            --md-accent: #FF6B6B;
+            --md-accent-container: #FFE5E5;
+        }
+
+        /* Dark Mode - Material You */
+        .dark {
+            --md-primary: #4CDADA;
+            --md-on-primary: #003737;
+            --md-primary-container: #004F4F;
+            --md-on-primary-container: #6FF7F6;
+            --md-secondary: #B0CCCB;
+            --md-on-secondary: #1B3534;
+            --md-secondary-container: #324B4B;
+            --md-on-secondary-container: #CCE8E7;
+            --md-tertiary: #B3C8E8;
+            --md-on-tertiary: #1C314B;
+            --md-tertiary-container: #334863;
+            --md-on-tertiary-container: #D3E4FF;
+            --md-error: #FFB4AB;
+            --md-on-error: #690005;
+            --md-background: #0E1514;
+            --md-on-background: #E2E5E4;
+            --md-surface: #0E1514;
+            --md-on-surface: #E2E5E4;
+            --md-surface-variant: #3F4948;
+            --md-on-surface-variant: #BEC9C8;
+            --md-outline: #899392;
+            --md-outline-variant: #3F4948;
+            --md-surface-container: #1A1F1E;
+            --md-surface-container-high: #242928;
+            --md-surface-container-highest: #2F3433;
+            --md-inverse-surface: #E2E5E4;
+            --md-inverse-on-surface: #191C1C;
+            
+            /* Accent Colors */
+            --md-accent: #FF8A8A;
+            --md-accent-container: #5C2B2B;
+        }
+
+        * {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--md-background);
+            color: var(--md-on-background);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--md-surface-container);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--md-primary);
+            border-radius: 4px;
+        }
+
+        /* Animation classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Material You Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--md-primary), var(--md-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Material You Surface Elevation */
+        .surface-1 {
+            background-color: var(--md-surface-container);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .surface-2 {
+            background-color: var(--md-surface-container-high);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .surface-3 {
+            background-color: var(--md-surface-container-highest);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        /* Material You Elevation Shadow */
+        .elevation-1 {
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .elevation-2 {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05), 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .elevation-3 {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08), 0 6px 12px rgba(0,0,0,0.12);
+        }
+
+        .dark .elevation-1,
+        .dark .elevation-2,
+        .dark .elevation-3 {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(76, 218, 218, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(76, 218, 218, 0.8); }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Service card hover effect */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Form input focus */
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.2);
+        }
+
+        .dark .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(76, 218, 218, 0.3);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Toast notification */
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: relative;
+            width: 56px;
+            height: 28px;
+            border-radius: 14px;
+            background: var(--md-surface-variant);
+            border: 2px solid var(--md-outline);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--md-on-surface);
+            transition: all 0.3s ease;
+        }
+
+        .dark .theme-toggle::after {
+            left: calc(100% - 22px);
+            background: var(--md-primary);
+        }
+
+        /* Material You Button Styles */
+        .btn-filled {
+            background: var(--md-primary);
+            color: var(--md-on-primary);
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-filled:hover {
+            box-shadow: 0 2px 8px rgba(0, 106, 106, 0.4);
+        }
+
+        .dark .btn-filled:hover {
+            box-shadow: 0 2px 8px rgba(76, 218, 218, 0.4);
+        }
+
+        .btn-outlined {
+            background: transparent;
+            color: var(--md-primary);
+            border: 1px solid var(--md-outline);
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outlined:hover {
+            background: var(--md-primary-container);
+        }
+
+        .btn-tonal {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tonal:hover {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Material You Card */
+        .md-card {
+            background: var(--md-surface-container);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .md-card:hover {
+            background: var(--md-surface-container-high);
+        }
+
+        /* Chip styles */
+        .chip {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Icon Button */
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--md-surface-variant);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 btn-filled px-4 py-2 z-50">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg" style="background: rgba(var(--md-surface), 0.9);" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2" aria-label="QUADtechHome">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--md-primary);">
+                        <svg class="w-6 h-6" style="color: var(--md-on-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold" style="color: var(--md-on-surface);">QUAD<span class="gradient-text">Tech</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#services" class="font-medium transition-colors" style="color: var(--md-on-surface-variant);">Services</a>
+                    <a href="#how-it-works" class="font-medium transition-colors" style="color: var(--md-on-surface-variant);">How It Works</a>
+                    <a href="#register" class="font-medium transition-colors" style="color: var(--md-on-surface-variant);">Register</a>
+                    <a href="#track" class="font-medium transition-colors" style="color: var(--md-on-surface-variant);">Track Status</a>
+                    <a href="#contact" class="font-medium transition-colors" style="color: var(--md-on-surface-variant);">Contact</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" role="switch" aria-checked="false">
+                        <span class="sr-only">Toggle dark mode</span>
+                    </button>
+                    
+                    <a href="#register" class="btn-filled px-5 py-2.5">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <!-- Mobile Theme Toggle -->
+                    <button id="theme-toggle-mobile" class="theme-toggle" aria-label="Toggle dark mode">
+                        <span class="sr-only">Toggle dark mode</span>
+                    </button>
+                    
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-btn" class="icon-btn" style="color: var(--md-on-surface);" aria-label="Open menu" aria-expanded="false">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-72 md:hidden" style="background: var(--md-surface-container);" role="dialog" aria-modal="true">
+            <div class="p-6">
+                <button id="close-menu-btn" class="absolute top-4 right-4 icon-btn" style="color: var(--md-on-surface);" aria-label="Close menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <nav class="mt-12 flex flex-col space-y-4">
+                    <a href="#services" class="font-medium py-2 transition-colors" style="color: var(--md-on-surface);">Services</a>
+                    <a href="#how-it-works" class="font-medium py-2 transition-colors" style="color: var(--md-on-surface);">How It Works</a>
+                    <a href="#register" class="font-medium py-2 transition-colors" style="color: var(--md-on-surface);">Register</a>
+                    <a href="#track" class="font-medium py-2 transition-colors" style="color: var(--md-on-surface);">Track Status</a>
+                    <a href="#contact" class="font-medium py-2 transition-colors" style="color: var(--md-on-surface);">Contact</a>
+                    <a href="#register" class="btn-filled px-5 py-3 text-center mt-4">
+                        Get Started
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl" style="background: var(--md-primary-container); opacity: 0.3;"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl" style="background: var(--md-tertiary-container); opacity: 0.3;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <div class="fade-in-up">
+                <span class="chip inline-flex items-center mb-6">
+                    <span class="w-2 h-2 rounded-full mr-2 animate-pulse" style="background: #22c55e;"></span>
+                    Now Open for Campus Community
+                </span>
+            </div>
+
+            <h1 class="fade-in-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" style="color: var(--md-on-surface); transition-delay: 0.1s;">
+                Expert IT Services<br>
+                <span class="gradient-text">Right on Campus</span>
+            </h1>
+
+            <p class="fade-in-up text-lg sm:text-xl max-w-3xl mx-auto mb-10" style="color: var(--md-on-surface-variant); transition-delay: 0.2s;">
+                Professional laptop repair, software installation, network setup, and tech consultancy services. 
+                Fast, reliable, and affordable for students and staff.
+            </p>
+
+            <div class="fade-in-up flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 0.3s;">
+                <a href="#register" class="btn-filled w-full sm:w-auto px-8 py-4 text-lg font-semibold elevation-2">
+                    Request Service Now
+                </a>
+                <a href="#services" class="btn-outlined w-full sm:w-auto px-8 py-4 text-lg font-semibold">
+                    Explore Services
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="fade-in-up grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto" style="transition-delay: 0.4s;">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text">100+</div>
+                    <div class="text-sm mt-1" style="color: var(--md-on-surface-variant);">Devices Repaired</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text">24h</div>
+                    <div class="text-sm mt-1" style="color: var(--md-on-surface-variant);">Avg. Turnaround</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text">98%</div>
+                    <div class="text-sm mt-1" style="color: var(--md-on-surface-variant);">Satisfaction Rate</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text">5★</div>
+                    <div class="text-sm mt-1" style="color: var(--md-on-surface-variant);">Average Rating</div>
+                </div>
+            </div>
+
+            <!-- Floating tech icons -->
+            <div class="hidden lg:block absolute top-32 left-16 float-animation" style="animation-delay: 0s;">
+                <div class="w-16 h-16 md-card flex items-center justify-center">
+                    <svg class="w-8 h-8" style="color: var(--md-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="hidden lg:block absolute top-48 right-20 float-animation" style="animation-delay: 1s;">
+                <div class="w-16 h-16 md-card flex items-center justify-center">
+                    <svg class="w-8 h-8" style="color: var(--md-tertiary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="hidden lg:block absolute bottom-32 left-24 float-animation" style="animation-delay: 2s;">
+                <div class="w-16 h-16 md-card flex items-center justify-center">
+                    <svg class="w-8 h-8" style="color: #22c55e;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <a href="#services" class="flex flex-col items-center transition-colors" style="color: var(--md-on-surface-variant);" aria-label="Scroll to services">
+                <span class="text-sm mb-2">Scroll Down</span>
+                <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Services Section -->
+        <section id="services" class="py-20 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="fade-in-up chip inline-block mb-4">Our Services</span>
+                    <h2 class="fade-in-up text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style="color: var(--md-on-surface);">
+                        Comprehensive IT Solutions
+                    </h2>
+                    <p class="fade-in-up text-lg max-w-2xl mx-auto" style="color: var(--md-on-surface-variant);">
+                        From hardware repairs to software consultancy, we've got all your tech needs covered with professional campus-based support.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Service Card 1 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.1s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: var(--md-primary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-primary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Laptop & PC Repair</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">Hardware diagnostics, screen replacement, keyboard repair, battery replacement, and motherboard fixes.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Screen replacement</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Hardware upgrades</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Data recovery</li>
+                        </ul>
+                    </article>
+
+                    <!-- Service Card 2 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.2s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: var(--md-tertiary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-tertiary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Software Installation</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">OS installation, software setup, driver updates, antivirus protection, and development environment configuration.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Windows/macOS/Linux</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Microsoft Office suite</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Development tools</li>
+                        </ul>
+                    </article>
+
+                    <!-- Service Card 3 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.3s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: var(--md-secondary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-secondary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Digital Consultancy</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">Expert advice on digital tools, productivity software, and tech solutions tailored to your academic needs.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Tool recommendations</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Workflow optimization</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Tech training</li>
+                        </ul>
+                    </article>
+
+                    <!-- Service Card 4 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.4s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: #dcfce7;">
+                            <svg class="w-7 h-7" style="color: #166534;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Network Setup</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">WiFi configuration, network troubleshooting, VPN setup, and secure connection establishment.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>WiFi troubleshooting</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Campus network setup</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>VPN configuration</li>
+                        </ul>
+                    </article>
+
+                    <!-- Service Card 5 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.5s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: #ffedd5;">
+                            <svg class="w-7 h-7" style="color: #c2410c;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Maintenance & Support</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">Regular maintenance, system cleanup, performance optimization, and ongoing technical support.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>System optimization</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Virus removal</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Regular checkups</li>
+                        </ul>
+                    </article>
+
+                    <!-- Service Card 6 -->
+                    <article class="scale-in service-card md-card p-8 elevation-1" style="transition-delay: 0.6s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: #fce7f3;">
+                            <svg class="w-7 h-7" style="color: #be185d;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Mobile Device Support</h3>
+                        <p class="mb-4" style="color: var(--md-on-surface-variant);">Smartphone and tablet troubleshooting, app configuration, data transfer, and device optimization.</p>
+                        <ul class="text-sm space-y-2" style="color: var(--md-on-surface-variant);">
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>iOS & Android</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Data migration</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 mr-2" style="color: #22c55e;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>App troubleshooting</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-20 lg:py-32" style="background: var(--md-surface-container);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="fade-in-up chip inline-block mb-4">Process</span>
+                    <h2 class="fade-in-up text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style="color: var(--md-on-surface);">
+                        How It Works
+                    </h2>
+                    <p class="fade-in-up text-lg max-w-2xl mx-auto" style="color: var(--md-on-surface-variant);">
+                        Getting your device repaired is simple. Follow these four easy steps and stay updated via SMS notifications.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="fade-in-up text-center relative" style="transition-delay: 0.1s;">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background: var(--md-primary); color: var(--md-on-primary);">
+                            1
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Register Online</h3>
+                        <p style="color: var(--md-on-surface-variant);">Fill out the service request form with your details and device information.</p>
+                        <div class="hidden lg:block absolute top-8 left-full w-full h-0.5" style="background: linear-gradient(to right, var(--md-primary), transparent);"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="fade-in-up text-center relative" style="transition-delay: 0.2s;">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background: var(--md-tertiary); color: var(--md-on-tertiary);">
+                            2
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Drop Off Device</h3>
+                        <p style="color: var(--md-on-surface-variant);">Bring your device to our campus IT center. You'll receive an SMS confirmation.</p>
+                        <div class="hidden lg:block absolute top-8 left-full w-full h-0.5" style="background: linear-gradient(to right, var(--md-tertiary), transparent);"></div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="fade-in-up text-center relative" style="transition-delay: 0.3s;">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background: var(--md-secondary); color: var(--md-on-secondary);">
+                            3
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Track Progress</h3>
+                        <p style="color: var(--md-on-surface-variant);">Receive SMS updates at each stage. Track status online anytime.</p>
+                        <div class="hidden lg:block absolute top-8 left-full w-full h-0.5" style="background: linear-gradient(to right, var(--md-secondary), transparent);"></div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="fade-in-up text-center" style="transition-delay: 0.4s;">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold" style="background: #22c55e; color: white;">
+                            4
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--md-on-surface);">Pick Up Device</h3>
+                        <p style="color: var(--md-on-surface-variant);">Get notified when your device is ready. Pick it up and you're done!</p>
+                    </div>
+                </div>
+
+                <!-- SMS Preview -->
+                <div class="fade-in-up mt-16 max-w-md mx-auto">
+                    <div class="md-card p-6 elevation-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center mr-3" style="background: #22c55e;">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold" style="color: var(--md-on-surface);">QUADtech SMS</p>
+                                <p class="text-sm" style="color: var(--md-on-surface-variant);">Notification Preview</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="rounded-2xl p-3 text-sm" style="background: var(--md-surface-container-highest);">
+                                <p style="color: var(--md-on-surface);">📱 <strong>QuaDTech:</strong> Your service request #CT2024001 has been received. We'll start working on your laptop tomorrow.</p>
+                                <p class="text-xs mt-1" style="color: var(--md-on-surface-variant);">10:30 AM</p>
+                            </div>
+                            <div class="rounded-2xl p-3 text-sm" style="background: var(--md-surface-container-highest);">
+                                <p style="color: var(--md-on-surface);">🔧 <strong>QUADtech:</strong> Update! Your laptop screen replacement is now in progress. Estimated completion: 24 hours.</p>
+                                <p class="text-xs mt-1" style="color: var(--md-on-surface-variant);">2:15 PM</p>
+                            </div>
+                            <div class="rounded-2xl p-3 text-sm" style="background: var(--md-surface-container-highest);">
+                                <p style="color: var(--md-on-surface);">✅ <strong>QUADtech:</strong> Great news! Your laptop is ready for pickup at Room 105, IT Building. Thank you!</p>
+                                <p class="text-xs mt-1" style="color: var(--md-on-surface-variant);">4:45 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="register" class="py-20 lg:py-32 relative">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute top-1/2 left-0 w-96 h-96 rounded-full blur-3xl" style="background: var(--md-primary-container); opacity: 0.2;"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full blur-3xl" style="background: var(--md-tertiary-container); opacity: 0.2;"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Form Info -->
+                    <div class="fade-in-left">
+                        <span class="chip inline-block mb-4">Get Started</span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style="color: var(--md-on-surface);">
+                            Register for <span class="gradient-text">Service</span>
+                        </h2>
+                        <p class="text-lg mb-8" style="color: var(--md-on-surface-variant);">
+                            Fill out the form to request IT services. We'll contact you via SMS and email to confirm your appointment and provide updates.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0" style="background: var(--md-primary-container);">
+                                    <svg class="w-5 h-5" style="color: var(--md-on-primary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" style="color: var(--md-on-surface);">Quick Response</h4>
+                                    <p class="text-sm" style="color: var(--md-on-surface-variant);">Get a confirmation within 1 hour during business hours</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0" style="background: var(--md-tertiary-container);">
+                                    <svg class="w-5 h-5" style="color: var(--md-on-tertiary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" style="color: var(--md-on-surface);">Secure Data</h4>
+                                    <p class="text-sm" style="color: var(--md-on-surface-variant);">Your information is protected and never shared</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0" style="background: #dcfce7;">
+                                    <svg class="w-5 h-5" style="color: #166534;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" style="color: var(--md-on-surface);">SMS & Email Updates</h4>
+                                    <p class="text-sm" style="color: var(--md-on-surface-variant);">Stay informed at every step of the process</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div class="fade-in-right">
+                        <form id="service-form" class="md-card p-8 elevation-2" novalidate>
+                            <div class="space-y-6">
+                                <!-- Name -->
+                                <div>
+                                    <label for="fullName" class="block font-medium mb-2" style="color: var(--md-on-surface);">Full Name <span style="color: var(--md-error);">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        placeholder="Enter your full name"
+                                        aria-describedby="nameError">
+                                    <p id="nameError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please enter your full name</p>
+                                </div>
+
+                                <!-- Email -->
+                                <div>
+                                    <label for="email" class="block font-medium mb-2" style="color: var(--md-on-surface);">Email Address <span style="color: var(--md-error);">*</span></label>
+                                    <input type="email" id="email" name="email" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        placeholder="your.email@campus.edu"
+                                        aria-describedby="emailError">
+                                    <p id="emailError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please enter a valid email address</p>
+                                </div>
+
+                                <!-- Phone -->
+                                <div>
+                                    <label for="phone" class="block font-medium mb-2" style="color: var(--md-on-surface);">Phone Number <span style="color: var(--md-error);">*</span></label>
+                                    <input type="tel" id="phone" name="phone" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        placeholder="+1 (555) 123-4567"
+                                        aria-describedby="phoneError">
+                                    <p id="phoneError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please enter a valid phone number for SMS notifications</p>
+                                </div>
+
+                                <!-- Service Type -->
+                                <div>
+                                    <label for="serviceType" class="block font-medium mb-2" style="color: var(--md-on-surface);">Service Type <span style="color: var(--md-error);">*</span></label>
+                                    <select id="serviceType" name="serviceType" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        aria-describedby="serviceError">
+                                        <option value="">Select a service</option>
+                                        <option value="laptop-repair">Laptop/PC Repair</option>
+                                        <option value="software-install">Software Installation</option>
+                                        <option value="consultancy">Digital Consultancy</option>
+                                        <option value="network-setup">Network Setup</option>
+                                        <option value="maintenance">Maintenance & Support</option>
+                                        <option value="mobile-support">Mobile Device Support</option>
+                                    </select>
+                                    <p id="serviceError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please select a service type</p>
+                                </div>
+
+                                <!-- Device Type -->
+                                <div>
+                                    <label for="deviceType" class="block font-medium mb-2" style="color: var(--md-on-surface);">Device Type <span style="color: var(--md-error);">*</span></label>
+                                    <select id="deviceType" name="deviceType" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        aria-describedby="deviceError">
+                                        <option value="">Select device type</option>
+                                        <option value="laptop-windows">Windows Laptop</option>
+                                        <option value="laptop-mac">MacBook</option>
+                                        <option value="desktop-windows">Windows Desktop</option>
+                                        <option value="desktop-mac">iMac/Mac Desktop</option>
+                                        <option value="phone-ios">iPhone</option>
+                                        <option value="phone-android">Android Phone</option>
+                                        <option value="tablet-ipad">iPad</option>
+                                        <option value="tablet-android">Android Tablet</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <p id="deviceError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please select a device type</p>
+                                </div>
+
+                                <!-- Issue Description -->
+                                <div>
+                                    <label for="issueDescription" class="block font-medium mb-2" style="color: var(--md-on-surface);">Describe the Issue <span style="color: var(--md-error);">*</span></label>
+                                    <textarea id="issueDescription" name="issueDescription" rows="4" required
+                                        class="form-input w-full rounded-xl px-4 py-3 transition-all outline-none resize-none"
+                                        style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                        placeholder="Please describe the problem you're experiencing..."
+                                        aria-describedby="issueError"></textarea>
+                                    <p id="issueError" class="text-sm mt-1 hidden" style="color: var(--md-error);">Please describe the issue</p>
+                                </div>
+
+                                <!-- SMS Consent -->
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="smsConsent" name="smsConsent" required
+                                        class="w-5 h-5 mt-0.5 rounded" style="accent-color: var(--md-primary);">
+                                    <label for="smsConsent" class="ml-3 text-sm" style="color: var(--md-on-surface-variant);">
+                                        I agree to receive SMS notifications about my service request status. <span style="color: var(--md-error);">*</span>
+                                    </label>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="submitBtn"
+                                    class="w-full btn-filled px-8 py-4 text-lg font-semibold elevation-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <span id="btnText">Submit Service Request</span>
+                                    <span id="btnLoader" class="hidden">
+                                        <svg class="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Status Section -->
+        <section id="track" class="py-20 lg:py-32" style="background: var(--md-surface-container);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="fade-in-up chip inline-block mb-4">Track Your Request</span>
+                    <h2 class="fade-in-up text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style="color: var(--md-on-surface);">
+                        Service Status Tracker
+                    </h2>
+                    <p class="fade-in-up text-lg max-w-2xl mx-auto" style="color: var(--md-on-surface-variant);">
+                        Enter your request ID to check the current status of your service. You'll also receive SMS notifications at each stage.
+                    </p>
+                </div>
+
+                <!-- Status Lookup -->
+                <div class="fade-in-up max-w-2xl mx-auto mb-12">
+                    <div class="md-card p-6 elevation-1">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="trackingId" 
+                                class="form-input flex-1 rounded-xl px-4 py-3 transition-all outline-none"
+                                style="background: var(--md-surface-container-highest); border: 1px solid var(--md-outline); color: var(--md-on-surface);"
+                                placeholder="Enter Request ID (e.g., CT2024001)"
+                                aria-label="Enter your service request ID">
+                            <button id="trackBtn" class="btn-filled px-8 py-3 font-semibold" style="background: #22c55e;">
+                                Track Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Display -->
+                <div id="statusDisplay" class="hidden max-w-3xl mx-auto">
+                    <div class="md-card p-8 elevation-2">
+                        <div class="flex items-center justify-between mb-8 pb-6" style="border-bottom: 1px solid var(--md-outline-variant);">
+                            <div>
+                                <p class="text-sm" style="color: var(--md-on-surface-variant);">Request ID</p>
+                                <p id="displayRequestId" class="text-2xl font-bold" style="color: var(--md-on-surface);">CT2024001</p>
+                            </div>
+                            <div id="statusBadge" class="px-4 py-2 rounded-full font-semibold" style="background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);">
+                                In Progress
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="space-y-6" id="timeline">
+                            <!-- Timeline items will be populated by JavaScript -->
+                        </div>
+
+                        <!-- Estimated Completion -->
+                        <div class="mt-8 pt-6" style="border-top: 1px solid var(--md-outline-variant);">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm" style="color: var(--md-on-surface-variant);">Estimated Completion</p>
+                                    <p class="font-semibold" style="color: var(--md-on-surface);" id="estimateText">January 16, 2024 by 5:00 PM</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm" style="color: var(--md-on-surface-variant);">Assigned Technician</p>
+                                    <p class="font-semibold" style="color: var(--md-on-surface);" id="technicianText">Alex Johnson</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Requests -->
+                <div class="fade-in-up mt-12 text-center">
+                    <p class="mb-4" style="color: var(--md-on-surface-variant);">Try these demo request IDs:</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="demoTrack('CT2024001')" class="btn-tonal px-4 py-2">CT2024001 (In Progress)</button>
+                        <button onclick="demoTrack('CT2024002')" class="btn-tonal px-4 py-2">CT2024002 (Completed)</button>
+                        <button onclick="demoTrack('CT2024003')" class="btn-tonal px-4 py-2">CT2024003 (Pending)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 lg:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="fade-in-up chip inline-block mb-4">Contact Us</span>
+                    <h2 class="fade-in-up text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style="color: var(--md-on-surface);">
+                        Get In Touch
+                    </h2>
+                    <p class="fade-in-up text-lg max-w-2xl mx-auto" style="color: var(--md-on-surface-variant);">
+                        Have questions? Visit our IT center or reach out through any of the channels below.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Location -->
+                    <div class="scale-in md-card p-6 text-center elevation-1" style="transition-delay: 0.1s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: var(--md-primary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-primary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2" style="color: var(--md-on-surface);">Location</h3>
+                        <p class="text-sm" style="color: var(--md-on-surface-variant);">Room 132,  Building<br>Campus Main Street</p>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="scale-in md-card p-6 text-center elevation-1" style="transition-delay: 0.2s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: var(--md-tertiary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-tertiary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2" style="color: var(--md-on-surface);">Hours</h3>
+                        <p class="text-sm" style="color: var(--md-on-surface-variant);">Mon - Fri: 9AM - 6PM<br>Sat: 10AM - 2PM</p>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="scale-in md-card p-6 text-center elevation-1" style="transition-delay: 0.3s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: #dcfce7;">
+                            <svg class="w-7 h-7" style="color: #166534;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2" style="color: var(--md-on-surface);">Phone</h3>
+                        <p class="text-sm" style="color: var(--md-on-surface-variant);">+91 8054350410<br>Extension: 105</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="scale-in md-card p-6 text-center elevation-1" style="transition-delay: 0.4s;">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background: var(--md-secondary-container);">
+                            <svg class="w-7 h-7" style="color: var(--md-on-secondary-container);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold mb-2" style="color: var(--md-on-surface);">Email</h3>
+                        <p class="text-sm" style="color: var(--md-on-surface-variant);">support@quadtech.edu<br>help@quadtech.edu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--md-surface-container); border-top: 1px solid var(--md-outline-variant);" class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--md-primary);">
+                            <svg class="w-6 h-6" style="color: var(--md-on-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold" style="color: var(--md-on-surface);">Campus<span class="gradient-text">Tech</span></span>
+                    </a>
+                    <p class="mb-4 max-w-md" style="color: var(--md-on-surface-variant);">
+                        Providing professional IT services and repair solutions for the campus community. Fast, reliable, and affordable tech support.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="icon-btn" style="background: var(--md-surface-container-high); color: var(--md-on-surface-variant);" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="icon-btn" style="background: var(--md-surface-container-high); color: var(--md-on-surface-variant);" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                        <a href="#" class="icon-btn" style="background: var(--md-surface-container-high); color: var(--md-on-surface-variant);" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--md-on-surface);">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="transition-colors" style="color: var(--md-on-surface-variant);">Services</a></li>
+                        <li><a href="#how-it-works" class="transition-colors" style="color: var(--md-on-surface-variant);">How It Works</a></li>
+                        <li><a href="#register" class="transition-colors" style="color: var(--md-on-surface-variant);">Register</a></li>
+                        <li><a href="#track" class="transition-colors" style="color: var(--md-on-surface-variant);">Track Status</a></li>
+                        <li><a href="#contact" class="transition-colors" style="color: var(--md-on-surface-variant);">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-bold mb-4" style="color: var(--md-on-surface);">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="transition-colors" style="color: var(--md-on-surface-variant);">Laptop Repair</a></li>
+                        <li><a href="#" class="transition-colors" style="color: var(--md-on-surface-variant);">Software Installation</a></li>
+                        <li><a href="#" class="transition-colors" style="color: var(--md-on-surface-variant);">Network Setup</a></li>
+                        <li><a href="#" class="transition-colors" style="color: var(--md-on-surface-variant);">Tech Consultancy</a></li>
+                        <li><a href="#" class="transition-colors" style="color: var(--md-on-surface-variant);">Mobile Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between" style="border-top: 1px solid var(--md-outline-variant);">
+                <p class="text-sm" style="color: var(--md-on-surface-variant);">&copy; 2024 QUAD IT Services. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-sm transition-colors" style="color: var(--md-on-surface-variant);">Privacy Policy</a>
+                    <a href="#" class="text-sm transition-colors" style="color: var(--md-on-surface-variant);">Terms of Service</a>
+                    <a href="#" class="text-sm transition-colors" style="color: var(--md-on-surface-variant);">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 md-card p-4 elevation-3 z-50 max-w-sm" role="alert" aria-live="polite">
+        <div class="flex items-start">
+            <div id="toastIcon" class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3" style="background: #22c55e;">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <p id="toastTitle" class="font-semibold" style="color: var(--md-on-surface);">Success!</p>
+                <p id="toastMessage" class="text-sm mt-1" style="color: var(--md-on-surface-variant);">Your request has been submitted successfully.</p>
+            </div>
+            <button onclick="hideToast()" class="icon-btn ml-2" style="color: var(--md-on-surface-variant);" aria-label="Close notification">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to light
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            themeToggle.setAttribute('aria-checked', 'true');
+            themeToggleMobile.setAttribute('aria-checked', 'true');
+        }
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeToggle.setAttribute('aria-checked', isDark.toString());
+            themeToggleMobile.setAttribute('aria-checked', isDark.toString());
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Scroll Animations with Intersection Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right, .scale-in').forEach(el => {
+            animationObserver.observe(el);
+        });
+
+        // Form Validation and Submission
+        const serviceForm = document.getElementById('service-form');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+
+        serviceForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('[id$="Error"]').forEach(el => el.classList.add('hidden'));
+            
+            // Validate fields
+            let isValid = true;
+            
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const serviceType = document.getElementById('serviceType');
+            const deviceType = document.getElementById('deviceType');
+            const issueDescription = document.getElementById('issueDescription');
+            const smsConsent = document.getElementById('smsConsent');
+
+            if (!fullName.value.trim()) {
+                document.getElementById('nameError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!email.value.trim() || !isValidEmail(email.value)) {
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!phone.value.trim() || phone.value.length < 10) {
+                document.getElementById('phoneError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!serviceType.value) {
+                document.getElementById('serviceError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!deviceType.value) {
+                document.getElementById('deviceError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!issueDescription.value.trim()) {
+                document.getElementById('issueError').classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (!smsConsent.checked) {
+                showToast('error', 'SMS Consent Required', 'Please agree to receive SMS notifications.');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Generate request ID
+            const requestId = 'CT' + new Date().getFullYear() + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+
+            // Show success toast
+            showToast('success', 'Request Submitted!', `Your request ID is ${requestId}. You'll receive an SMS confirmation shortly.`);
+
+            // Simulate SMS notification
+            setTimeout(() => {
+                showToast('sms', 'SMS Sent', `Confirmation SMS sent to ${phone.value}`);
+            }, 3000);
+
+            // Reset form
+            serviceForm.reset();
+            submitBtn.disabled = false;
+            btnText.classList.remove('hidden');
+            btnLoader.classList.add('hidden');
+        });
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Toast Notification System
+        function showToast(type, title, message) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            // Set icon based on type
+            if (type === 'success') {
+                toastIcon.style.background = '#22c55e';
+                toastIcon.innerHTML = '<svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+            } else if (type === 'error') {
+                toastIcon.style.background = 'var(--md-error)';
+                toastIcon.innerHTML = '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+            } else if (type === 'sms') {
+                toastIcon.style.background = 'var(--md-primary)';
+                toastIcon.innerHTML = '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>';
+            }
+
+            toast.classList.add('show');
+
+            // Auto hide after 5 seconds
+            setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('show');
+        }
+
+        // Status Tracking System
+        const trackBtn = document.getElementById('trackBtn');
+        const trackingId = document.getElementById('trackingId');
+        const statusDisplay = document.getElementById('statusDisplay');
+
+        // Demo status data
+        const demoStatuses = {
+            'CT2024001': {
+                status: 'In Progress',
+                statusStyle: 'background: #dbeafe; color: #1d4ed8;',
+                timeline: [
+                    { title: 'Request Received', time: 'Jan 15, 10:30 AM', description: 'Your service request has been received and logged in our system.', completed: true },
+                    { title: 'Device Checked In', time: 'Jan 15, 2:00 PM', description: 'Your device has been checked in and assigned to a technician.', completed: true },
+                    { title: 'Repair In Progress', time: 'Current', description: 'Our technician is currently working on your device. Screen replacement in progress.', current: true },
+                    { title: 'Ready for Pickup', time: 'Pending', description: "You'll receive an SMS when ready", pending: true }
+                ],
+                estimate: 'January 16, 2024 by 5:00 PM',
+                technician: 'Alex Johnson'
+            },
+            'CT2024002': {
+                status: 'Completed',
+                statusStyle: 'background: #dcfce7; color: #166534;',
+                timeline: [
+                    { title: 'Request Received', time: 'Jan 10, 9:00 AM', description: 'Your service request has been received.', completed: true },
+                    { title: 'Device Checked In', time: 'Jan 10, 11:00 AM', description: 'Device assigned to technician.', completed: true },
+                    { title: 'Repair Completed', time: 'Jan 11, 3:00 PM', description: 'Software installation completed successfully.', completed: true },
+                    { title: 'Picked Up', time: 'Jan 11, 5:30 PM', description: 'Device picked up by customer.', completed: true }
+                ],
+                estimate: 'Completed',
+                technician: 'Sarah Miller'
+            },
+            'CT2024003': {
+                status: 'Pending',
+                statusStyle: 'background: #fef3c7; color: #b45309;',
+                timeline: [
+                    { title: 'Request Received', time: 'Jan 16, 8:00 AM', description: 'Your service request has been received. Awaiting device drop-off.', completed: true },
+                    { title: 'Awaiting Device', time: 'Pending', description: 'Please bring your device to Room 132, NB Building.', current: true },
+                    { title: 'Diagnosis', time: 'Pending', description: 'Pending device check-in', pending: true },
+                    { title: 'Repair', time: 'Pending', description: 'Pending diagnosis', pending: true }
+                ],
+                estimate: 'TBD after device check-in',
+                technician: 'Unassigned'
+            }
+        };
+
+        trackBtn.addEventListener('click', () => {
+            const id = trackingId.value.trim().toUpperCase();
+            if (demoStatuses[id]) {
+                showStatus(id, demoStatuses[id]);
+            } else {
+                showToast('error', 'Not Found', 'No service request found with that ID. Please check and try again.');
+            }
+        });
+
+        function demoTrack(id) {
+            trackingId.value = id;
+            showStatus(id, demoStatuses[id]);
+            document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showStatus(id, data) {
+            document.getElementById('displayRequestId').textContent = id;
+            const badge = document.getElementById('statusBadge');
+            badge.setAttribute('style', data.statusStyle);
+            badge.textContent = data.status;
+
+            // Update timeline
+            const timelineContainer = document.getElementById('timeline');
+            timelineContainer.innerHTML = data.timeline.map((item, index) => `
+                <div class="flex items-start ${item.pending ? 'opacity-50' : ''}">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style="${item.completed ? 'background: #22c55e;' : item.current ? 'background: var(--md-primary);' : 'background: var(--md-surface-variant);'}">
+                        ${item.completed ? '<svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>' : 
+                          item.current ? '<svg class="w-5 h-5" style="color: var(--md-on-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>' :
+                          `<span style="color: var(--md-on-surface-variant);">${index + 1}</span>`}
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-semibold" style="color: ${item.pending ? 'var(--md-on-surface-variant)' : 'var(--md-on-surface)'};">${item.title}</h4>
+                            <span class="text-sm" style="color: ${item.current ? 'var(--md-primary)' : 'var(--md-on-surface-variant)'};">${item.time}</span>
+                        </div>
+                        <p class="text-sm mt-1" style="color: var(--md-on-surface-variant);">${item.description}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update footer info
+            document.getElementById('estimateText').textContent = data.estimate;
+            document.getElementById('technicianText').textContent = data.technician;
+
+            statusDisplay.classList.remove('hidden');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Trigger initial animations for hero section
+        window.addEventListener('load', () => {
+            document.querySelectorAll('header .fade-in-up').forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
